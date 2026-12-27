@@ -42,15 +42,26 @@ async function api(path, options = {}) {
   if (state.token) {
     headers.Authorization = `Bearer ${state.token}`;
   }
-  const res = await fetch(path, { ...options, headers });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    const err = new Error(data.error || 'Đã có lỗi xảy ra.');
-    err.status = res.status;
-    err.data = data;
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 20000);
+  try {
+    const res = await fetch(path, { ...options, headers, signal: controller.signal });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.error || 'Đã có lỗi xảy ra.');
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  } catch (err) {
+    if (err.name === 'AbortError') {
+      throw new Error('Máy chủ phản hồi quá lâu (có thể đang khởi động hoặc bị chặn cổng SMTP). Vui lòng thử lại.');
+    }
     throw err;
+  } finally {
+    clearTimeout(timeoutId);
   }
-  return data;
 }
 
 // Health & Mailer Mode

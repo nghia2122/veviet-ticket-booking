@@ -5,12 +5,23 @@ function isSmtpConfigured() {
   return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
 }
 
+function isHttpsMailerConfigured() {
+  return Boolean(process.env.RESEND_API_KEY || process.env.BREVO_API_KEY || process.env.GMAIL_APPS_SCRIPT_URL);
+}
+
+function isAnyRealMailerConfigured() {
+  return isHttpsMailerConfigured() || isSmtpConfigured();
+}
+
 function createTransporter() {
   if (!isSmtpConfigured()) return null;
   return nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port: Number(process.env.SMTP_PORT || 587),
     secure: process.env.SMTP_SECURE === 'true',
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 10000,
     auth: {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASS
@@ -36,9 +47,95 @@ function saveDevEmail({ to, subject, html, text, code }) {
   writeDb(db);
 }
 
+async function sendViaGmailAppsScript({ to, subject, html, text }) {
+  const url = process.env.GMAIL_APPS_SCRIPT_URL;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      secret: process.env.GMAIL_APPS_SCRIPT_SECRET || '',
+      to,
+      subject,
+      html,
+      text
+    }),
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!res.ok) {
+    throw new Error(`Apps Script HTTP ${res.status}`);
+  }
+  return { mode: 'apps_script' };
+}
+
+async function sendViaBrevo({ from, to, subject, html, text }) {
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {
+      'api-key': process.env.BREVO_API_KEY,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      sender: { name: 'VéViệt', email: process.env.SMTP_USER || 'yahoohed@gmail.com' },
+      to: [{ email: to }],
+      subject,
+      htmlContent: html,
+      textContent: text
+    }),
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`Brevo HTTP ${res.status}: ${errText}`);
+  }
+  return { mode: 'brevo' };
+}
+
+async function sendViaResend({ from, to, subject, html, text }) {
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ from, to, subject, html, text }),
+    signal: AbortSignal.timeout(12000)
+  });
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`Resend HTTP ${res.status}: ${errText}`);
+  }
+  return { mode: 'resend' };
+}
+
 async function sendEmail({ to, subject, html, text, code }) {
   const from = process.env.SMTP_FROM || process.env.SMTP_USER || 'VéViệt <no-reply@veviet.local>';
 
+  // 1. Ưu tiên gửi qua HTTPS (không bị Render Free Tier chặn cổng SMTP)
+  if (process.env.GMAIL_APPS_SCRIPT_URL) {
+    try {
+      return await sendViaGmailAppsScript({ to, subject, html, text });
+    } catch (err) {
+      console.error('[Mailer] Apps Script failed:', err.message);
+    }
+  }
+
+  if (process.env.BREVO_API_KEY) {
+    try {
+      return await sendViaBrevo({ from, to, subject, html, text });
+    } catch (err) {
+      console.error('[Mailer] Brevo failed:', err.message);
+    }
+  }
+
+  if (process.env.RESEND_API_KEY) {
+    try {
+      return await sendViaResend({ from, to, subject, html, text });
+    } catch (err) {
+      console.error('[Mailer] Resend failed:', err.message);
+    }
+  }
+
+  // 2. Gửi qua SMTP với timeout ngắn (tránh treo request)
   if (isSmtpConfigured()) {
     try {
       const transporter = createTransporter();
@@ -100,7 +197,7 @@ function buildTicketEmailHtml({ fullName, booking, event }) {
 }
 
 module.exports = {
-  isSmtpConfigured,
+  isSmtpConfigured: isAnyRealMailerConfigured,
   sendEmail,
   buildVerificationEmailHtml,
   buildTicketEmailHtml
