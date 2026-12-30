@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VéViệt — Đăng Ký Vé Sự Kiện Trực Tuyến</title>
-  <meta name="description" content="Nền tảng đăng ký vé sự kiện âm nhạc, hội thảo công nghệ và triển lãm nghệ thuật với xác thực tài khoản qua email." />
+  <meta name="description" content="Nền tảng đăng ký vé sự kiện âm nhạc, hội thảo công nghệ và triển lãm nghệ thuật với xác thực Gmail OTP và vé điện tử QR Code." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D94E28'/%3E%3Ctext x='16' y='22' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='bold' font-size='18'%3EV%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,11 +24,13 @@
         <button type="button" class="nav-link" id="nav-tickets-btn" data-view="tickets">
           Vé của tôi <span class="nav-count" id="my-tickets-count" hidden>0</span>
         </button>
+        <button type="button" class="nav-link" id="nav-profile-btn" data-view="profile" hidden>Hồ sơ</button>
+        <button type="button" class="nav-link nav-link-admin" id="nav-admin-btn" data-view="admin" hidden>Quản trị</button>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-ghost btn-sm" id="open-inbox-btn" hidden title="Xem email xác thực trong chế độ mô phỏng">
-          Hộp thư thử nghiệm <span class="inbox-dot" id="inbox-badge" hidden></span>
+        <button type="button" class="btn btn-ghost btn-sm" id="open-inbox-btn" hidden title="Xem email xác thực trong chế độ development">
+          Hộp thư Dev <span class="inbox-dot" id="inbox-badge" hidden></span>
         </button>
 
         <div id="auth-logged-out" class="auth-buttons">
@@ -37,11 +39,11 @@
         </div>
 
         <div id="auth-logged-in" class="user-menu" hidden>
-          <div class="user-pill">
+          <div class="user-pill" id="header-profile-trigger" title="Xem hồ sơ cá nhân">
             <span class="user-avatar" id="user-avatar-initial">U</span>
             <div class="user-meta">
               <span class="user-name" id="user-display-name">Người dùng</span>
-              <span class="user-verified-label">Đã xác thực email</span>
+              <span class="user-verified-label" id="user-role-label">Đã xác thực Gmail</span>
             </div>
           </div>
           <button type="button" class="btn btn-ghost btn-sm" id="logout-btn">Đăng xuất</button>
@@ -56,35 +58,35 @@
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">Mùa sự kiện 2026 · TP. Hồ Chí Minh</p>
-          <h1>Đặt vé sự kiện tuyển chọn, xác thực an toàn qua email.</h1>
+          <h1>Đặt vé sự kiện tuyển chọn, xác thực an toàn qua Gmail.</h1>
           <p class="hero-subtitle">
-            Khám phá đêm nhạc thính phòng, diễn đàn công nghệ và triển lãm nghệ thuật. Đăng nhập tài khoản đã xác thực mã OTP email để giữ chỗ và nhận vé điện tử tức thì.
+            Khám phá đêm nhạc thính phòng, diễn đàn công nghệ và triển lãm nghệ thuật. Đăng ký bằng tài khoản Gmail xác thực OTP để giữ chỗ và nhận vé điện tử QR Code check-in một chạm.
           </p>
           <div class="hero-cta-row">
             <a href="#events-section" class="btn btn-primary" id="hero-explore-btn">Khám phá sự kiện</a>
-            <button type="button" class="btn btn-outline" id="hero-auth-btn">Đăng nhập / Tạo tài khoản</button>
+            <button type="button" class="btn btn-outline" id="hero-auth-btn">Đăng nhập / Đăng ký Gmail</button>
           </div>
         </div>
         <div class="hero-steps" aria-label="Quy trình đăng ký vé">
           <div class="step-item">
             <span class="step-num">01</span>
             <div>
-              <strong>Đăng ký &amp; Nhận mã</strong>
-              <p>Hệ thống gửi mã OTP 6 chữ số đến email bạn đăng ký.</p>
+              <strong>Đăng ký bằng Gmail</strong>
+              <p>Hệ thống gửi mã OTP 6 chữ số (hiệu lực 5 phút) tới Gmail của bạn.</p>
             </div>
           </div>
           <div class="step-item">
             <span class="step-num">02</span>
             <div>
-              <strong>Xác thực tài khoản</strong>
-              <p>Nhập mã xác thực trong 10 phút để kích hoạt quyền đặt vé.</p>
+              <strong>Xác thực &amp; Giữ chỗ</strong>
+              <p>Chọn hạng vé yêu thích và nhận vé điện tử có mã QR riêng biệt.</p>
             </div>
           </div>
           <div class="step-item">
             <span class="step-num">03</span>
             <div>
-              <strong>Chọn vé &amp; Nhận E-Ticket</strong>
-              <p>Chọn hạng vé, thanh toán và nhận mã vé điện tử qua email.</p>
+              <strong>Check-in bằng QR Code</strong>
+              <p>Xuất trình mã QR tại cổng check-in — xác thực an toàn, chống trùng lặp.</p>
             </div>
           </div>
         </div>
@@ -92,12 +94,12 @@
     </section>
 
     <!-- Events View -->
-    <section class="events-section" id="events-section">
+    <section class="events-section view-panel" id="events-section">
       <div class="container">
         <div class="section-header">
           <div>
             <h2>Sự kiện sắp diễn ra</h2>
-            <p class="section-desc">Yêu cầu đăng nhập tài khoản đã xác thực email trước khi đăng ký vé.</p>
+            <p class="section-desc">Yêu cầu đăng nhập tài khoản Gmail đã xác thực trước khi đăng ký vé.</p>
           </div>
           <div class="filter-group" role="group" aria-label="Lọc theo danh mục">
             <button type="button" class="filter-btn active" data-category="all" id="filter-all">Tất cả</button>
@@ -108,36 +110,263 @@
         </div>
 
         <div class="events-grid" id="events-grid">
-          <!-- Rendered by app.js -->
+          <div class="loading-box">Đang tải danh sách sự kiện...</div>
         </div>
       </div>
     </section>
 
-    <!-- My Tickets View -->
-    <section class="tickets-section" id="tickets-section" hidden>
+    <!-- My Tickets & History View -->
+    <section class="tickets-section view-panel" id="tickets-section" hidden>
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>Vé của tôi</h2>
-            <p class="section-desc">Danh sách vé điện tử đã đăng ký bằng tài khoản của bạn.</p>
+            <h2>Vé của tôi &amp; Lịch sử đặt vé</h2>
+            <p class="section-desc">Quản lý vé điện tử QR Code, in vé hoặc hủy đơn theo chính sách.</p>
           </div>
-          <button type="button" class="btn btn-outline btn-sm" id="back-to-events-btn">← Xem thêm sự kiện</button>
+          <div class="header-right-controls">
+            <div class="filter-group" role="group" aria-label="Lọc trạng thái vé">
+              <button type="button" class="filter-btn active" data-ticket-filter="all" id="tkt-filter-all">Tất cả</button>
+              <button type="button" class="filter-btn" data-ticket-filter="confirmed" id="tkt-filter-confirmed">Đang hiệu lực</button>
+              <button type="button" class="filter-btn" data-ticket-filter="cancelled" id="tkt-filter-cancelled">Đã hủy</button>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="back-to-events-btn">← Xem sự kiện</button>
+          </div>
         </div>
 
         <div id="tickets-unauth-notice" class="empty-state" hidden>
           <h3>Bạn chưa đăng nhập</h3>
-          <p>Vui lòng đăng nhập tài khoản đã xác thực email để xem các vé đã đăng ký.</p>
+          <p>Vui lòng đăng nhập tài khoản Gmail đã xác thực để xem các vé đã đăng ký.</p>
           <button type="button" class="btn btn-primary" id="tickets-login-prompt-btn">Đăng nhập ngay</button>
         </div>
 
         <div id="tickets-empty-notice" class="empty-state" hidden>
-          <h3>Chưa có vé nào được đăng ký</h3>
-          <p>Hãy chọn một sự kiện yêu thích và đặt vé ngay hôm nay.</p>
+          <h3>Chưa có đơn vé nào</h3>
+          <p>Hãy chọn một sự kiện yêu thích và đăng ký vé ngay hôm nay.</p>
           <button type="button" class="btn btn-primary" id="tickets-explore-btn">Xem sự kiện</button>
         </div>
 
-        <div class="tickets-list" id="tickets-list">
-          <!-- Rendered by app.js -->
+        <div class="tickets-list" id="tickets-list"></div>
+      </div>
+    </section>
+
+    <!-- Profile View -->
+    <section class="profile-section view-panel" id="profile-section" hidden>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Hồ sơ tài khoản</h2>
+            <p class="section-desc">Thông tin tài khoản Gmail và trạng thái xác thực bảo mật.</p>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-top">
+            <div class="profile-avatar-lg" id="profile-avatar-lg">U</div>
+            <div>
+              <h3 id="profile-name-title">—</h3>
+              <p id="profile-email-title" class="muted-text">—</p>
+              <div class="profile-badges">
+                <span class="badge badge-success">Đã xác thực Gmail</span>
+                <span class="badge badge-neutral" id="profile-role-badge">USER</span>
+              </div>
+            </div>
+          </div>
+
+          <form id="profile-form" class="profile-form">
+            <div class="form-group">
+              <label for="profile-fullname-input">Họ và tên hiển thị</label>
+              <input type="text" id="profile-fullname-input" required minlength="2" maxlength="80" />
+            </div>
+            <div class="form-group">
+              <label>Địa chỉ Gmail đăng nhập</label>
+              <input type="email" id="profile-email-readonly" disabled />
+            </div>
+            <button type="submit" class="btn btn-primary" id="profile-save-btn">Lưu thay đổi</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard & Check-in View -->
+    <section class="admin-section view-panel" id="admin-section" hidden>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Bảng điều khiển Quản trị &amp; Check-in</h2>
+            <p class="section-desc">Quản lý sự kiện, hạng vé, người dùng, booking, quét QR check-in và thống kê.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="admin-refresh-btn">Làm mới dữ liệu</button>
+        </div>
+
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab active" data-admin-tab="stats" id="admtab-stats">Thống kê</button>
+          <button type="button" class="admin-tab" data-admin-tab="checkin" id="admtab-checkin">Check-in QR</button>
+          <button type="button" class="admin-tab" data-admin-tab="events" id="admtab-events">Sự kiện &amp; Vé</button>
+          <button type="button" class="admin-tab" data-admin-tab="users" id="admtab-users">Người dùng</button>
+          <button type="button" class="admin-tab" data-admin-tab="bookings" id="admtab-bookings">Booking</button>
+          <button type="button" class="admin-tab" data-admin-tab="logs" id="admtab-logs">Nhật ký bảo mật</button>
+        </div>
+
+        <!-- Tab: Stats -->
+        <div class="admin-panel" id="admin-panel-stats">
+          <div class="kpi-grid" id="admin-kpi-grid"></div>
+          <div class="admin-card">
+            <h3>Thống kê theo sự kiện</h3>
+            <div class="table-wrap">
+              <table class="data-table" id="admin-event-stats-table">
+                <thead>
+                  <tr>
+                    <th>Sự kiện</th>
+                    <th>Ngày</th>
+                    <th>Trạng thái</th>
+                    <th>Đã đặt</th>
+                    <th>Đã hủy</th>
+                    <th>Còn lại</th>
+                    <th>Đã check-in</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: QR Check-in -->
+        <div class="admin-panel" id="admin-panel-checkin" hidden>
+          <div class="checkin-grid">
+            <div class="admin-card">
+              <h3>Quét / Xác thực mã QR Check-in</h3>
+              <p class="section-desc" style="margin-bottom:14px">Nhập mã vé (VD: <code>VE-XXXX</code>) hoặc dán chuỗi QR Token (<code>VV1....</code>) để kiểm tra và check-in một lần duy nhất.</p>
+              <form id="checkin-verify-form">
+                <div class="form-group">
+                  <label for="checkin-code-input">Mã QR / Mã vé</label>
+                  <input type="text" id="checkin-code-input" placeholder="VV1.VE-XXXX... hoặc VE-XXXX" required />
+                </div>
+                <div class="form-group">
+                  <label for="checkin-notes-input">Ghi chú cổng soát vé (tùy chọn)</label>
+                  <input type="text" id="checkin-notes-input" placeholder="Cổng A" />
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary" id="checkin-submit-btn">Xác thực &amp; Check-in</button>
+                  <button type="button" class="btn btn-outline" id="toggle-camera-btn">Quét bằng Camera</button>
+                </div>
+              </form>
+              <div id="camera-scanner-box" class="camera-box" hidden>
+                <video id="camera-video" playsinline muted></video>
+                <p id="camera-status" class="muted-text"></p>
+              </div>
+              <div id="checkin-result-box" class="checkin-result" hidden></div>
+            </div>
+
+            <div class="admin-card">
+              <div class="card-head-row">
+                <h3>Danh sách vé sự kiện</h3>
+                <span id="checkin-summary-badge" class="badge badge-neutral">—</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table" id="admin-checkin-table">
+                  <thead>
+                    <tr>
+                      <th>Mã vé</th>
+                      <th>Người tham dự</th>
+                      <th>Sự kiện / Hạng vé</th>
+                      <th>Trạng thái</th>
+                      <th>Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Events Management -->
+        <div class="admin-panel" id="admin-panel-events" hidden>
+          <div class="admin-card" style="margin-bottom:20px;">
+            <div class="card-head-row">
+              <h3>Quản lý sự kiện &amp; hạng vé</h3>
+              <button type="button" class="btn btn-primary btn-sm" id="open-create-event-btn">+ Tạo sự kiện mới</button>
+            </div>
+            <div id="admin-events-list" class="admin-events-list"></div>
+          </div>
+        </div>
+
+        <!-- Tab: Users Management -->
+        <div class="admin-panel" id="admin-panel-users" hidden>
+          <div class="admin-card">
+            <div class="card-head-row">
+              <h3>Danh sách người dùng</h3>
+              <input type="search" id="admin-user-search" class="search-input" placeholder="Tìm theo tên hoặc Gmail..." />
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="admin-users-table">
+                <thead>
+                  <tr>
+                    <th>Họ tên</th>
+                    <th>Gmail</th>
+                    <th>Vai trò</th>
+                    <th>Xác thực</th>
+                    <th>Trạng thái</th>
+                    <th>Đơn vé</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Bookings Management -->
+        <div class="admin-panel" id="admin-panel-bookings" hidden>
+          <div class="admin-card">
+            <div class="card-head-row">
+              <h3>Quản lý đơn đặt vé</h3>
+              <select id="admin-booking-status-filter" class="select-input">
+                <option value="">Tất cả trạng thái</option>
+                <option value="confirmed">Đã xác nhận</option>
+                <option value="cancelled">Đã hủy</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="admin-bookings-table">
+                <thead>
+                  <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Sự kiện / Hạng vé</th>
+                    <th>SL</th>
+                    <th>Trạng thái</th>
+                    <th>Thời gian</th>
+                    <th>Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Audit Logs -->
+        <div class="admin-panel" id="admin-panel-logs" hidden>
+          <div class="admin-card">
+            <h3>Nhật ký bảo mật &amp; hoạt động hệ thống</h3>
+            <div class="table-wrap">
+              <table class="data-table" id="admin-logs-table">
+                <thead>
+                  <tr>
+                    <th>Thời gian</th>
+                    <th>Mức độ</th>
+                    <th>Hành động</th>
+                    <th>Email</th>
+                    <th>IP</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -145,14 +374,12 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>
-        <strong>VéViệt</strong> · Hệ thống đăng ký vé có xác thực email OTP.
-      </div>
-      <div class="footer-status" id="mailer-status-text">Đang kiểm tra trạng thái gửi email...</div>
+      <div><strong>VéViệt</strong> · Hệ thống đăng ký vé QR Code xác thực Gmail OTP.</div>
+      <div class="footer-status" id="mailer-status-text">Đang kiểm tra trạng thái hệ thống...</div>
     </div>
   </footer>
 
-  <!-- Auth Modal (Login / Register / Email OTP Verification) -->
+  <!-- Auth Modal (Login / Register / OTP / Forgot Password) -->
   <div class="modal-backdrop" id="auth-modal" hidden role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
     <div class="modal-card">
       <button type="button" class="modal-close" id="close-auth-modal" aria-label="Đóng">×</button>
@@ -161,61 +388,72 @@
 
       <div class="auth-tabs" id="auth-tabs">
         <button type="button" class="auth-tab active" id="tab-login-btn" data-tab="login">Đăng nhập</button>
-        <button type="button" class="auth-tab" id="tab-register-btn" data-tab="register">Đăng ký tài khoản</button>
+        <button type="button" class="auth-tab" id="tab-register-btn" data-tab="register">Đăng ký Gmail</button>
       </div>
 
       <!-- Login Form -->
       <form id="login-form" class="auth-form">
         <h3 id="auth-modal-title" class="sr-only">Đăng nhập tài khoản</h3>
         <div class="form-group">
-          <label for="login-email">Email</label>
-          <input type="email" id="login-email" required placeholder="ban@example.com" autocomplete="email" />
+          <label for="login-email">Địa chỉ Gmail</label>
+          <input type="email" id="login-email" required placeholder="tenban@gmail.com" autocomplete="email" />
         </div>
         <div class="form-group">
           <label for="login-password">Mật khẩu</label>
           <input type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password" />
         </div>
+        <div class="captcha-box" id="login-captcha-box" hidden>
+          <label>Xác nhận bảo mật (CAPTCHA)</label>
+          <div class="captcha-row">
+            <div class="captcha-svg" id="login-captcha-svg"></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="login-captcha-refresh">Đổi mã</button>
+          </div>
+          <input type="text" id="login-captcha-input" placeholder="Nhập 5 ký tự trong ảnh" autocomplete="off" />
+        </div>
         <p class="form-error" id="login-error" hidden></p>
         <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">Đăng nhập</button>
+        <div class="auth-footer-link">
+          <button type="button" class="link-btn" id="open-forgot-btn">Quên mật khẩu?</button>
+        </div>
       </form>
 
       <!-- Register Form -->
       <form id="register-form" class="auth-form" hidden>
         <div class="form-group">
           <label for="reg-fullname">Họ và tên</label>
-          <input type="text" id="reg-fullname" required minlength="2" placeholder="Nguyễn Văn An" autocomplete="name" />
+          <input type="text" id="reg-fullname" required minlength="2" maxlength="80" placeholder="Nguyễn Văn An" autocomplete="name" />
         </div>
         <div class="form-group">
-          <label for="reg-email">Email nhận mã xác thực</label>
-          <input type="email" id="reg-email" required placeholder="an.nguyen@example.com" autocomplete="email" />
+          <label for="reg-email">Địa chỉ Gmail (chỉ chấp nhận @gmail.com)</label>
+          <input type="email" id="reg-email" required placeholder="an.nguyen@gmail.com" autocomplete="email" />
         </div>
         <div class="form-group">
           <label for="reg-password">Mật khẩu (tối thiểu 6 ký tự)</label>
-          <input type="password" id="reg-password" required minlength="6" placeholder="Tạo mật khẩu" autocomplete="new-password" />
+          <input type="password" id="reg-password" required minlength="6" maxlength="128" placeholder="Tạo mật khẩu" autocomplete="new-password" />
+        </div>
+        <div class="captcha-box" id="reg-captcha-box" hidden>
+          <label>Xác nhận bảo mật (CAPTCHA)</label>
+          <div class="captcha-row">
+            <div class="captcha-svg" id="reg-captcha-svg"></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="reg-captcha-refresh">Đổi mã</button>
+          </div>
+          <input type="text" id="reg-captcha-input" placeholder="Nhập 5 ký tự trong ảnh" autocomplete="off" />
         </div>
         <p class="form-error" id="register-error" hidden></p>
-        <button type="submit" class="btn btn-primary btn-full" id="register-submit-btn">Đăng ký &amp; Gửi mã xác thực</button>
+        <button type="submit" class="btn btn-primary btn-full" id="register-submit-btn">Đăng ký &amp; Gửi mã OTP</button>
       </form>
 
       <!-- Email OTP Verification View -->
       <form id="verify-form" class="auth-form" hidden>
         <div class="verify-header">
-          <h3>Xác thực địa chỉ email</h3>
-          <p>Chúng tôi đã gửi mã xác thực 6 chữ số đến <strong id="verify-email-display"></strong>.</p>
+          <h3>Xác thực Gmail bằng OTP</h3>
+          <p>Mã 6 chữ số đã gửi tới <strong id="verify-email-display"></strong>.</p>
+          <p class="otp-countdown" id="otp-expiry-countdown">Thời gian còn lại: 05:00</p>
         </div>
 
         <div class="form-group">
           <label for="verify-code-input">Mã xác thực (6 chữ số)</label>
-          <input
-            type="text"
-            id="verify-code-input"
-            class="otp-input"
-            inputmode="numeric"
-            pattern="\d{6}"
-            maxlength="6"
-            placeholder="000000"
-            required
-          />
+          <input type="text" id="verify-code-input" class="otp-input" inputmode="numeric" pattern="\d{6}" maxlength="6" placeholder="000000" required />
         </div>
 
         <p class="form-error" id="verify-error" hidden></p>
@@ -225,9 +463,51 @@
 
         <div class="verify-actions">
           <button type="button" class="btn btn-ghost btn-sm" id="resend-code-btn">Gửi lại mã</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="open-inbox-from-verify-btn" hidden>Mở hộp thư thử nghiệm</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="open-inbox-from-verify-btn" hidden>Mở hộp thư Dev</button>
         </div>
       </form>
+
+      <!-- Forgot Password & Reset View -->
+      <form id="forgot-form" class="auth-form" hidden>
+        <div class="verify-header">
+          <h3>Khôi phục mật khẩu</h3>
+          <p>Nhập địa chỉ Gmail đã xác thực để nhận mã OTP đặt lại mật khẩu.</p>
+        </div>
+        <div class="form-group">
+          <label for="forgot-email">Địa chỉ Gmail</label>
+          <input type="email" id="forgot-email" required placeholder="tenban@gmail.com" />
+        </div>
+        <div id="forgot-step-2" hidden>
+          <div class="form-group">
+            <label for="forgot-code">Mã OTP 6 chữ số</label>
+            <input type="text" id="forgot-code" class="otp-input" inputmode="numeric" maxlength="6" placeholder="000000" />
+          </div>
+          <div class="form-group">
+            <label for="forgot-new-password">Mật khẩu mới (tối thiểu 6 ký tự)</label>
+            <input type="password" id="forgot-new-password" minlength="6" placeholder="Nhập mật khẩu mới" />
+          </div>
+        </div>
+        <p class="form-error" id="forgot-error" hidden></p>
+        <p class="form-success" id="forgot-success" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full" id="forgot-submit-btn">Gửi mã khôi phục</button>
+        <div class="auth-footer-link">
+          <button type="button" class="link-btn" id="back-to-login-btn">← Quay lại đăng nhập</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Event Detail Modal -->
+  <div class="modal-backdrop" id="event-detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="detail-event-title">
+    <div class="modal-card modal-card-lg">
+      <button type="button" class="modal-close" id="close-detail-modal" aria-label="Đóng">×</button>
+      <img id="detail-event-img" class="detail-cover" src="" alt="" />
+      <span class="event-cat-label" id="detail-event-cat"></span>
+      <h3 id="detail-event-title" style="margin:6px 0 8px; font-family:var(--font-serif); font-size:1.5rem;"></h3>
+      <p id="detail-event-meta" class="booking-meta" style="margin-bottom:12px;"></p>
+      <p id="detail-event-desc" style="color:var(--ink-muted); margin-bottom:18px;"></p>
+      <div id="detail-tiers-list" class="tiers-list" style="margin-bottom:18px;"></div>
+      <button type="button" class="btn btn-primary btn-full" id="detail-book-now-btn">Đăng ký vé cho sự kiện này</button>
     </div>
   </div>
 
@@ -235,24 +515,19 @@
   <div class="modal-backdrop" id="booking-modal" hidden role="dialog" aria-modal="true" aria-labelledby="booking-modal-title">
     <div class="modal-card modal-card-lg">
       <button type="button" class="modal-close" id="close-booking-modal" aria-label="Đóng">×</button>
-
       <div class="booking-event-summary">
         <span class="event-cat-label" id="booking-event-category">Danh mục</span>
         <h3 id="booking-modal-title">Tên sự kiện</h3>
         <p id="booking-event-meta" class="booking-meta"></p>
       </div>
-
       <form id="booking-form">
         <div class="form-group">
           <label>Chọn hạng vé</label>
-          <div class="tiers-list" id="booking-tiers-list">
-            <!-- Tier radio options -->
-          </div>
+          <div class="tiers-list" id="booking-tiers-list"></div>
         </div>
-
         <div class="form-row">
           <div class="form-group">
-            <label for="booking-quantity">Số lượng vé</label>
+            <label for="booking-quantity">Số lượng vé (1–10)</label>
             <input type="number" id="booking-quantity" min="1" max="10" value="1" required />
           </div>
           <div class="form-group">
@@ -260,48 +535,142 @@
             <input type="tel" id="booking-phone" required placeholder="0901234567" />
           </div>
         </div>
-
         <div class="form-group">
           <label for="booking-attendee">Họ tên trên vé</label>
           <input type="text" id="booking-attendee" required />
         </div>
-
         <div class="form-group">
           <label for="booking-note">Ghi chú (tùy chọn)</label>
           <input type="text" id="booking-note" placeholder="Ví dụ: Yêu cầu hỗ trợ ghế gần lối đi" />
         </div>
-
         <div class="booking-total-bar">
-          <span>Tổng thanh toán</span>
+          <span>Tổng giá trị (chưa thu phí trực tuyến)</span>
           <strong id="booking-total-price">0 đ</strong>
         </div>
-
         <p class="form-error" id="booking-error" hidden></p>
         <button type="submit" class="btn btn-primary btn-full" id="confirm-booking-btn">Xác nhận đăng ký vé</button>
       </form>
     </div>
   </div>
 
-  <!-- Dev Email Inbox Modal -->
+  <!-- E-Ticket QR Print/View Modal -->
+  <div class="modal-backdrop" id="eticket-modal" hidden role="dialog" aria-modal="true" aria-labelledby="eticket-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="close-eticket-modal" aria-label="Đóng">×</button>
+      <div class="eticket-sheet" id="eticket-sheet">
+        <div class="eticket-brand">VéViệt · Vé Điện Tử Chính Thức</div>
+        <h3 id="eticket-title">Tên sự kiện</h3>
+        <div class="eticket-qr-wrap">
+          <img id="eticket-qr-img" src="" alt="Mã QR Check-in" />
+        </div>
+        <div class="eticket-code" id="eticket-code">VE-XXXXXX</div>
+        <div class="eticket-info" id="eticket-info"></div>
+      </div>
+      <div class="eticket-actions">
+        <button type="button" class="btn btn-primary btn-full" id="print-eticket-btn">In / Lưu PDF vé</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Cancel Modal -->
+  <div class="modal-backdrop" id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card">
+      <h3 id="confirm-modal-title" style="margin-top:0; font-family:var(--font-serif);">Xác nhận thao tác</h3>
+      <p id="confirm-modal-desc" style="color:var(--ink-muted);"></p>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:20px;">
+        <button type="button" class="btn btn-outline btn-sm" id="confirm-cancel-btn">Quay lại</button>
+        <button type="button" class="btn btn-danger-solid btn-sm" id="confirm-ok-btn">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Create/Edit Event Modal -->
+  <div class="modal-backdrop" id="admin-event-modal" hidden role="dialog" aria-modal="true" aria-labelledby="admin-event-modal-title">
+    <div class="modal-card modal-card-lg">
+      <button type="button" class="modal-close" id="close-admin-event-modal" aria-label="Đóng">×</button>
+      <h3 id="admin-event-modal-title" style="margin-top:0; font-family:var(--font-serif);">Tạo sự kiện mới</h3>
+      <form id="admin-event-form">
+        <input type="hidden" id="adm-evt-id" />
+        <div class="form-group">
+          <label for="adm-evt-title">Tên sự kiện</label>
+          <input type="text" id="adm-evt-title" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="adm-evt-category">Danh mục</label>
+            <input type="text" id="adm-evt-category" required value="Âm nhạc" />
+          </div>
+          <div class="form-group">
+            <label for="adm-evt-status">Trạng thái</label>
+            <select id="adm-evt-status" class="select-input" style="width:100%">
+              <option value="published">Đang mở (published)</option>
+              <option value="draft">Nháp (draft)</option>
+              <option value="hidden">Ẩn (hidden)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="adm-evt-date">Ngày tổ chức (YYYY-MM-DD)</label>
+            <input type="text" id="adm-evt-date" required placeholder="2026-07-15" />
+          </div>
+          <div class="form-group">
+            <label for="adm-evt-time">Khung giờ</label>
+            <input type="text" id="adm-evt-time" required placeholder="19:00 - 21:30" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="adm-evt-venue">Địa điểm</label>
+          <input type="text" id="adm-evt-venue" required />
+        </div>
+        <div class="form-group">
+          <label for="adm-evt-image">Đường dẫn ảnh</label>
+          <input type="text" id="adm-evt-image" value="/images/concert.jpg" required />
+        </div>
+        <div class="form-group">
+          <label for="adm-evt-desc">Mô tả sự kiện</label>
+          <input type="text" id="adm-evt-desc" required />
+        </div>
+        <div id="adm-evt-tier-init" class="form-row">
+          <div class="form-group">
+            <label for="adm-evt-tier-price">Giá vé mặc định (VNĐ)</label>
+            <input type="number" id="adm-evt-tier-price" value="500000" min="0" />
+          </div>
+          <div class="form-group">
+            <label for="adm-evt-tier-total">Tổng số vé mặc định</label>
+            <input type="number" id="adm-evt-tier-total" value="100" min="1" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Lưu sự kiện</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin User Activity Modal -->
+  <div class="modal-backdrop" id="admin-user-modal" hidden role="dialog" aria-modal="true">
+    <div class="modal-card modal-card-lg">
+      <button type="button" class="modal-close" id="close-admin-user-modal" aria-label="Đóng">×</button>
+      <h3 style="margin-top:0; font-family:var(--font-serif);">Chi tiết &amp; Lịch sử người dùng</h3>
+      <div id="admin-user-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Dev Email Inbox Modal (chỉ hoạt động ở development) -->
   <div class="modal-backdrop" id="inbox-modal" hidden role="dialog" aria-modal="true" aria-labelledby="inbox-modal-title">
     <div class="modal-card modal-card-lg">
       <button type="button" class="modal-close" id="close-inbox-modal" aria-label="Đóng">×</button>
       <div class="inbox-header">
         <div>
-          <h3 id="inbox-modal-title">Hộp thư thử nghiệm (Dev Inbox)</h3>
-          <p class="section-desc">Hiển thị các email xác thực &amp; vé điện tử được hệ thống gửi đi khi chưa cấu hình SMTP thật.</p>
+          <h3 id="inbox-modal-title">Hộp thư thử nghiệm (Dev Only)</h3>
+          <p class="section-desc">Chỉ bật trong môi trường development khi chưa cấu hình SMTP/HTTPS Mailer.</p>
         </div>
         <button type="button" class="btn btn-outline btn-sm" id="refresh-inbox-btn">Làm mới</button>
       </div>
-      <div id="inbox-list" class="inbox-list">
-        <!-- Rendered by app.js -->
-      </div>
+      <div id="inbox-list" class="inbox-list"></div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
-
   <script src="/app.js"></script>
 </body>
 </html>
